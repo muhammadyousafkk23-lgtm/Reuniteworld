@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ReuniteWorld</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🌍 ReuniteWorld</h1>
+            <p>Connecting Families Across the World</p>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="search.html">Search</a>
+            <a href="report-missing.html">Missing</a>
+            <a href="report-found.html">Found</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </nav>
+    </header>
+
+    <section class="login-page">
+        <div class="login-box">
+            <h2>Welcome Back</h2>
+            <p>Login to your ReuniteWorld account.</p>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Enter Email" required>
+                <input type="password" id="password" placeholder="Enter Password" required>
+                <button type="submit" class="btn blue">Login</button>
+            </form>
+            <p class="login-link">
+                Don't have an account? <a href="signup.html">Create Account</a>
+            </p>
+        </div>
+    </section>
+
+    <script type="module">
+        import { auth } from "./firebase.js";
+        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        const loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                alert("Login Successful!");
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+    </script>
+</body>
+</html>

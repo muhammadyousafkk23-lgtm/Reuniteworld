@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Search | ReuniteWorld</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h1>🌍 ReuniteWorld</h1>
+<p>Search Missing & Found Persons</p>
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="report-missing.html">Report Missing</a>
+<a href="report-found.html">Report Found</a>
+
+</nav>
+
+</header>
+
+<section class="search-box">
+
+<h2>Search Missing or Found Person</h2>
+
+<input
+type="text"
+id="searchName"
+placeholder="Enter person's name">
+
+<select id="searchType">
+
+<option value="missingPersons">
+Missing Persons
+</option>
+
+<option value="foundPersons">
+Found Persons
+</option>
+
+</select>
+
+<button id="searchBtn">
+Search
+</button>
+
+</section>
+
+<section class="features">
+
+<div id="results">
+
+<p style="text-align:center;color:#bbb;">
+No search results yet.
+</p>
+
+</div>
+
+</section>
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const searchBtn = document.getElementById("searchBtn");
+const results = document.getElementById("results");
+
+searchBtn.addEventListener("click", async () => {
+
+  const keyword = document
+    .getElementById("searchName")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const type = document.getElementById("searchType").value;
+
+  results.innerHTML = "<p>Searching...</p>";
+
+  try {
+
+    const snapshot = await getDocs(collection(db, type));
+
+    results.innerHTML = "";
+
+    let found = false;
+
+    snapshot.forEach((doc) => {
+
+      const data = doc.data();
+
+      const personName = (
+        data.fullName ||
+        data.foundName ||
+        ""
+      ).toLowerCase();
+
+      if (personName.includes(keyword)) {
+
+        found = true;
+
+        results.innerHTML += `
+
+<div class="card">
+
+${data.photoURL
+? `<img src="${data.photoURL}" style="width:150px;border-radius:10px;margin-bottom:15px;">`
+: ""}
+
+<h3>${data.fullName || data.foundName || "Unknown"}</h3>
+
+<p><b>Age:</b> ${data.age || ""}</p>
+
+<p><b>Gender:</b> ${data.gender || ""}</p>
+
+<p><b>Country:</b> ${data.country || ""}</p>
+
+<p><b>City:</b> ${data.city || ""}</p>
+
+<p><b>Contact:</b> ${data.contact || ""}</p>
+
+<p>${data.description || ""}</p>
+
+</div>
+
+`;
+
+      }
+
+    });
+
+    if (!found) {
+      results.innerHTML =
+        "<p style='text-align:center;'>No matching records found.</p>";
+    }
+
+  } catch (error) {
+
+    results.innerHTML =
+      "<p style='color:red;'>" + error.message + "</p>";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

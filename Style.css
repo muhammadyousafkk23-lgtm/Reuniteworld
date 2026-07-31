@@ -1,0 +1,476 @@
+/* ===================================
+   ReuniteWorld - Premium Style.css
+   Part 4A
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d1117;
+    color:#ffffff;
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+/* Header */
+
+header{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:#161b22;
+    border-bottom:1px solid #30363d;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo h1{
+    color:#00d4ff;
+    font-size:34px;
+}
+
+.logo p{
+    color:#b8b8b8;
+    font-size:14px;
+    margin-top:5px;
+}
+
+/* Navigation */
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#ffffff;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00d4ff;
+}
+
+.signup-btn{
+    background:#00d4ff;
+    color:#000;
+    padding:12px 22px;
+    border-radius:8px;
+}
+
+.signup-btn:hover{
+    background:#00b7dd;
+    color:#ffffff;
+}
+
+/* Hero Section */
+
+.hero{
+    text-align:center;
+    padding:90px 20px;
+}
+
+.hero h2{
+    font-size:58px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:760px;
+    margin:auto;
+    color:#c9d1d9;
+    font-size:20px;
+}
+
+/* Buttons */
+
+.hero-buttons{
+    margin-top:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 30px;
+    margin:10px;
+    border-radius:10px;
+    text-decoration:none;
+    color:#ffffff;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.red{
+    background:#ff3b3b;
+}
+
+.red:hover{
+    background:#d62828;
+}
+
+.green{
+    background:#00b894;
+}
+
+.green:hover{
+    background:#009970;
+}
+
+.blue{
+    background:#0984e3;
+}
+
+.blue:hover{
+    background:#0669b9;
+}/* ===================================
+   ReuniteWorld - Style.css
+   Part 4B
+=================================== */
+
+/* Search Box */
+
+.search-box{
+    width:90%;
+    max-width:900px;
+    margin:60px auto;
+    background:#161b22;
+    padding:35px;
+    border-radius:15px;
+    border:1px solid #30363d;
+}
+
+.search-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#00d4ff;
+}
+
+.search-box input,
+.search-box select,
+.search-box textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    background:#21262d;
+    border:none;
+    border-radius:8px;
+    color:#fff;
+    font-size:16px;
+}
+
+.search-box button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    background:#00d4ff;
+    color:#000;
+    font-size:18px;
+    font-weight:bold;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:#00b7dd;
+}
+
+/* Features */
+
+.features{
+    width:90%;
+    max-width:1200px;
+    margin:70px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00d4ff;
+    box-shadow:0 0 25px rgba(0,212,255,.25);
+}
+
+.card h3{
+    color:#00d4ff;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:#c9d1d9;
+}
+
+/* CTA */
+
+.cta{
+    width:90%;
+    max-width:1000px;
+    margin:80px auto;
+    padding:60px 25px;
+    text-align:center;
+    border-radius:20px;
+    background:linear-gradient(135deg,#00d4ff,#0066ff);
+}
+
+.cta h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.cta p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.cta .btn{
+    background:#ffffff;
+    color:#000;
+}
+
+/* Footer */
+
+footer{
+    margin-top:70px;
+    padding:25px;
+    text-align:center;
+    background:#161b22;
+    border-top:1px solid #30363d;
+    color:#bdbdbd;
+}
+
+/* Animation */
+
+.hero,
+.search-box,
+.card,
+.cta{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#00d4ff;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0d1117;
+}/* ===================================
+   ReuniteWorld - Style.css
+   Part 4C
+=================================== */
+
+/* Login & Signup */
+
+.login-page{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:500px;
+    background:#161b22;
+    padding:35px;
+    border-radius:15px;
+    border:1px solid #30363d;
+    box-shadow:0 0 25px rgba(0,212,255,.15);
+}
+
+.login-box h2{
+    text-align:center;
+    color:#00d4ff;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#c9d1d9;
+    margin-bottom:20px;
+}
+
+.login-box input,
+.login-box select,
+.login-box textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    background:#21262d;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.login-box textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+.login-box button{
+    width:100%;
+    margin-top:15px;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-link a{
+    color:#00d4ff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.login-link a:hover{
+    text-decoration:underline;
+}
+
+/* Images */
+
+.card img{
+    width:100%;
+    max-width:220px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    padding:15px;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.logo h1{
+    font-size:28px;
+}
+
+nav{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+nav a{
+    background:#21262d;
+    padding:12px;
+    border-radius:8px;
+    text-align:center;
+    font-size:14px;
+}
+
+.hero{
+    padding:60px 20px;
+}
+
+.hero h2{
+    font-size:34px;
+}
+
+.hero p{
+    font-size:17px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-direction:column;
+}
+
+.btn{
+    width:100%;
+    margin:8px 0;
+}
+
+.search-box{
+    padding:20px;
+}
+
+.features{
+    grid-template-columns:1fr;
+}
+
+.cta h2{
+    font-size:28px;
+}
+
+.login-box{
+    padding:25px;
+}
+
+}
+
+@media(max-width:480px){
+
+.logo h1{
+    font-size:24px;
+}
+
+.hero h2{
+    font-size:28px;
+}
+
+.hero p{
+    font-size:15px;
+}
+
+.search-box{
+    width:95%;
+}
+
+}

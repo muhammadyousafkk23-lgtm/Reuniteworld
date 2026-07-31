@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Panel | ReuniteWorld</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<h1>🌍 ReuniteWorld</h1>
+<p>Admin Panel</p>
+</div>
+
+<nav>
+
+<a href="dashboard.html">Dashboard</a>
+<a href="search.html">Search</a>
+<a href="index.html">Home</a>
+<a href="#" id="logoutBtn">Logout</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Admin Dashboard</h2>
+
+<p>
+Manage all Missing and Found Reports
+</p>
+
+</section>
+
+<section class="features">
+
+<div id="adminPosts">
+
+<p style="text-align:center;">
+Loading Reports...
+</p>
+
+</div>
+
+</section>
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const adminPosts = document.getElementById("adminPosts");
+const logoutBtn = document.getElementById("logoutBtn");
+
+async function loadReports() {
+
+  adminPosts.innerHTML = "";
+
+  const collections = ["missingPersons", "foundPersons"];
+
+  for (const col of collections) {
+
+    const snapshot = await getDocs(collection(db, col));
+
+    snapshot.forEach((doc) => {
+
+      const data = doc.data();
+
+      adminPosts.innerHTML += `
+
+<div class="card">
+
+${data.photoURL
+? `<img src="${data.photoURL}" style="width:150px;border-radius:10px;margin-bottom:15px;">`
+: ""}
+
+<h3>${data.fullName || data.foundName || "Unknown"}</h3>
+
+<p><b>Type:</b> ${col === "missingPersons" ? "Missing" : "Found"}</p>
+
+<p><b>Age:</b> ${data.age || ""}</p>
+
+<p><b>Gender:</b> ${data.gender || ""}</p>
+
+<p><b>Country:</b> ${data.country || ""}</p>
+
+<p><b>City:</b> ${data.city || ""}</p>
+
+<p><b>Contact:</b> ${data.contact || ""}</p>
+
+<p>${data.description || ""}</p>
+
+</div>
+
+`;
+
+    });
+
+  }
+
+  if (adminPosts.innerHTML === "") {
+    adminPosts.innerHTML =
+      "<p style='text-align:center;'>No reports found.</p>";
+  }
+
+}
+
+loadReports();
+
+logoutBtn.addEventListener("click", async (e) => {
+
+  e.preventDefault();
+
+  try {
+
+    await signOut(auth);
+
+    window.location.href = "login.html";
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
